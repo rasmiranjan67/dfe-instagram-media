@@ -10,3 +10,4 @@
 | 2026-11-29 | Reel | Cartoon boss fight: mascot vs "Slow Website" boss (free website audit CTA) | 17935261434421936 |
 | 2026-11-30 | Carousel | Instagram profile checklist: 6 fixes that turn visitors into customers | 17967917064236903 |
 | 2026-11-30 | Reel | Your Instagram bio has 3 seconds to sell: 4 fixes (kinetic typography) | 17964341277255885 |
+| 2026-12-01 | Reel | Cartoon: POV an AI shopping bot checks your website, gets skipped, then shortlisted (prices, stock, speed; free website audit CTA) | 18143559250634627 |
