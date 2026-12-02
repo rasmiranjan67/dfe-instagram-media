@@ -11,3 +11,5 @@
 | 2026-11-30 | Carousel | Instagram profile checklist: 6 fixes that turn visitors into customers | 17967917064236903 |
 | 2026-11-30 | Reel | Your Instagram bio has 3 seconds to sell: 4 fixes (kinetic typography) | 17964341277255885 |
 | 2026-12-01 | Reel | Cartoon: POV an AI shopping bot checks your website, gets skipped, then shortlisted (prices, stock, speed; free website audit CTA) | 18143559250634627 |
+| 2026-12-02 | Carousel | Website launch checklist: 5 things to check before going live | 18113212058193794 |
+| 2026-12-02 | Reel | They found your website but couldn't contact you: 4 fixes (WhatsApp, tap-to-call, Maps, short form; kinetic typography) | 18120731489090954 |
