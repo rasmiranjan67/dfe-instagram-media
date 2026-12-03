@@ -13,3 +13,4 @@
 | 2026-12-01 | Reel | Cartoon: POV an AI shopping bot checks your website, gets skipped, then shortlisted (prices, stock, speed; free website audit CTA) | 18143559250634627 |
 | 2026-12-02 | Carousel | Website launch checklist: 5 things to check before going live | 18113212058193794 |
 | 2026-12-02 | Reel | They found your website but couldn't contact you: 4 fixes (WhatsApp, tap-to-call, Maps, short form; kinetic typography) | 18120731489090954 |
+| 2026-12-03 | Reel | Cartoon app speedrun: "just a SIMPLE app" buried by feature creep, retry in MVP mode (catalog, cart, pay) and launch (DM "APP" CTA) | 18084521171409771 |
