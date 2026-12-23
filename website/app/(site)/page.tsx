@@ -50,7 +50,7 @@ export default function Home() {
             <h1 className="rise"><span className="soft">Websites, apps and marketing for</span> businesses ready to grow.</h1>
             <p className="lede rise"><Link href="/services/website-development/">Websites</Link>, <Link href="/services/app-development/">mobile apps</Link>, school and business software, <Link href="/services/game-development/">games</Link> and <Link href="/services/digital-marketing/">digital marketing</Link> for schools, traders, dealers and brands in Odisha, the UK and Canada. One accountable team, a written quote, and work you fully own.</p>
             <div className="ctas rise">
-              <a className="btn btn-primary" href={waLink("Hi DFE Technology! I'd like to book a free 20-minute call.")} target="_blank" rel="noopener">Book a free 20-minute call</a>
+              <Link className="btn btn-primary" href="/book-a-call/">Book a free 20-minute call</Link>
               <Link className="text-link" href="/our-work/">Or see our work</Link>
             </div>
             <p className="proof rise">Same-day reply · Fixed price before we start</p>

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { site, waLink } from "@/lib/site";
-import { saveLead } from "@/lib/leads";
+import { submitLead as saveLead } from "@/lib/leads";
 import { WaIcon } from "./Icons";
 
 /* ---------------- shared ---------------- */

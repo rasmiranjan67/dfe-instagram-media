@@ -12,8 +12,11 @@ service cloud.firestore {
 
     // Website forms can create leads; only the admin can read or change them.
     match /leads/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['source','name','phone','business','city','needs','stage','when','message','website','page','status','createdAt'])
-        && request.resource.data.source in ['project','audit']
+      allow create: if request.resource.data.keys().hasOnly(['source','name','phone','email','business','city','needs','stage','when','message','website','page','status','createdAt'])
+        && request.resource.data.source in ['project','audit','call']
+        && str(request.resource.data.phone, 30)
+        && str(request.resource.data.email, 120)
+        && str(request.resource.data.when, 60)
         && str(request.resource.data.name, 100)
         && str(request.resource.data.message, 2000)
         && str(request.resource.data.website, 300)

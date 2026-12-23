@@ -5,7 +5,7 @@ import { firebaseConfig, firebaseReady } from "@/lib/firebase-config";
 
 /* ---------- types ---------- */
 type Lead = {
-  id: string; source: string; name: string; phone?: string; business?: string; city?: string; needs?: string[];
+  id: string; source: string; name: string; phone?: string; email?: string; business?: string; city?: string; needs?: string[];
   stage?: string; when?: string; message?: string; website?: string; page?: string; status: string; notes?: string; createdAt: Date | null;
 };
 type Post = { id?: string; slug: string; title: string; description: string; keywords: string[]; body: string; faqs?: { q: string; a: string }[]; published: boolean; date: string; source: "admin" | "repo" };
@@ -184,7 +184,7 @@ function Leads({ api, say }: { api: Api; say: (m: string) => void }) {
 
   const update = async (id: string, d: Partial<Lead>) => { await api.updateLead(id, d); setList((v) => (v || []).map((l) => (l.id === id ? { ...l, ...d } : l))); say("Saved"); };
   const exportCsv = () => {
-    const cols = ["createdAt", "name", "phone", "business", "city", "needs", "stage", "when", "website", "message", "status", "notes"];
+    const cols = ["createdAt", "source", "name", "phone", "email", "business", "city", "needs", "stage", "when", "website", "message", "status", "notes"];
     const esc = (v: unknown) => `"${String(Array.isArray(v) ? v.join("; ") : v instanceof Date ? v.toISOString() : v ?? "").replace(/"/g, '""')}"`;
     const csv = [cols.join(","), ...(list || []).map((l) => cols.map((c) => esc((l as Record<string, unknown>)[c])).join(","))].join("\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "dfe-leads.csv"; a.click();
@@ -210,14 +210,16 @@ function Leads({ api, say }: { api: Api; say: (m: string) => void }) {
             <article key={l.id} className={`lead st-${st}`}>
               <button className="lead-top" onClick={() => setOpen(isOpen ? null : l.id)} aria-expanded={isOpen}>
                 <span className="dot" aria-hidden />
-                <span className="who"><b>{l.name || "No name"}</b><small>{l.source === "audit" ? `Audit · ${l.website}` : (l.needs || []).join(", ") || "Project"}{l.city ? ` · ${l.city}` : ""}</small></span>
+                <span className="who"><b>{l.name || "No name"}</b><small>{l.source === "call" ? `📞 Call booking · ${l.when || ""}${l.needs?.length ? " · " + l.needs.join(", ") : ""}` : l.source === "audit" ? `Audit · ${l.website}` : (l.needs || []).join(", ") || "Project"}{l.city ? ` · ${l.city}` : ""}</small></span>
                 <time>{when(l.createdAt)}</time>
               </button>
               {isOpen && (
                 <div className="lead-body">
                   <dl>
                     {l.business && <><dt>Business</dt><dd>{l.business}</dd></>}
-                    {l.phone && <><dt>WhatsApp</dt><dd>{l.phone}</dd></>}
+                    {l.phone && <><dt>{l.source === "call" ? "Phone" : "WhatsApp"}</dt><dd><a href={`tel:${l.phone}`}>{l.phone}</a></dd></>}
+                    {l.email && <><dt>Email</dt><dd><a href={`mailto:${l.email}`}>{l.email}</a></dd></>}
+                    {l.source === "call" && l.when && <><dt>Preferred time</dt><dd>{l.when}</dd></>}
                     {l.stage && <><dt>Stage</dt><dd>{l.stage}</dd></>}
                     {l.when && <><dt>Start</dt><dd>{l.when}</dd></>}
                     {l.website && <><dt>Website</dt><dd>{l.website}</dd></>}

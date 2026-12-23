@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { waLink } from "@/lib/site";
-import { saveLead } from "@/lib/leads";
+import { submitLead as saveLead } from "@/lib/leads";
 export default function AuditForm() {
   const [err, setErr] = useState("");
   return (

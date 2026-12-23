@@ -18,7 +18,7 @@
   --display:"Newsreader",Georgia,"Times New Roman",serif;
   --body:"Manrope",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --wrap:1240px; --r:14px;
+  --wrap:1360px; --r:14px;
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 ::selection{background:#F1C9DF}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(4vw,20px)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(2.5vw,16px)}
 h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.018em;line-height:1.08;text-wrap:balance;font-optical-sizing:auto}
 h1{font-weight:300}
 h2{font-size:clamp(32px,3.8vw,50px);font-weight:300}
@@ -95,7 +95,7 @@ p{text-wrap:pretty;max-width:62ch}
 @media(max-width:960px){
   .nav ul{display:none}.burger{display:grid;place-items:center}
   .nav .wrap{height:66px}.nav .logo img{height:34px}
-  .mobile-menu.open{display:block;position:fixed;inset:106px 0 0 0;background:var(--bg);padding:12px max(4vw,20px) 40px;overflow:auto;z-index:49}
+  .mobile-menu.open{display:block;position:fixed;inset:106px 0 0 0;background:var(--bg);padding:12px max(2.5vw,16px) 40px;overflow:auto;z-index:49}
   .mobile-menu a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:24px;font-weight:400}
   .mobile-menu .btn{margin-top:22px;width:100%;font-family:var(--body);font-size:16px;border-bottom:0}
 }
@@ -463,3 +463,16 @@ a.client:hover .logo-tile{transform:translateY(-3px);box-shadow:0 18px 36px -22p
 .ps-cities a{color:var(--ink2)}
 @media(max-width:900px){.ai-points{grid-template-columns:1fr}.ps-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.ps-grid{grid-template-columns:1fr}}
+
+/* book a call */
+.book-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.book-grid .ticks{margin-top:24px}
+.book-card{border:1px solid var(--line2);border-radius:18px;background:var(--card);padding:clamp(20px,3vw,32px)}
+.book .field small{font-weight:400;color:var(--dim)}
+.book .btn{width:100%}
+.book .btn[disabled]{opacity:.7;cursor:progress}
+.book-note{font-size:13.5px;color:var(--mute);text-align:center}
+.book-alt{margin-top:20px;color:var(--mute);font-size:15.5px}
+.book-alt a,.err a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.book-done h2{font-size:clamp(28px,3vw,40px);margin:10px 0 12px}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}

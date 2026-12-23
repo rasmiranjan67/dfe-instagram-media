@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { site, waLink } from "@/lib/site";
 import { WaIcon } from "./Icons";
-import { saveLead } from "@/lib/leads";
+import { submitLead as saveLead } from "@/lib/leads";
 
 const NEEDS = ["Website", "Online store", "Mobile app", "Game", "Digital marketing", "SEO"];
 const STAGES = ["Just an idea", "Need a redesign", "Want more customers"];

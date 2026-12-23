@@ -53,7 +53,7 @@ export default function Nav() {
             <li><Link className="link" href="/pricing/">Pricing</Link></li>
             <li><Link className="link" href="/blog/">Blog</Link></li>
             <li><Link className="link" href="/about/">About</Link></li>
-            <li><Link className="btn btn-accent" href="/#contact">Start a project</Link></li>
+            <li><Link className="btn btn-accent" href="/book-a-call/">Book a call</Link></li>
             <li><a className="btn phone-pill" href={tel}><IconPhone /> {site.phone}</a></li>
           </ul>
         </nav>
@@ -70,6 +70,7 @@ export default function Nav() {
         <Link href="/case-studies/" onClick={() => setMenu(false)}>Case studies</Link>
         <Link href="/blog/" onClick={() => setMenu(false)}>Blog</Link>
         <Link href="/about/" onClick={() => setMenu(false)}>About</Link>
+        <Link className="btn btn-accent" href="/book-a-call/" onClick={() => setMenu(false)}>Book a free call</Link>
         <a className="btn btn-primary" href={tel}><IconPhone /> Call {site.phone}</a>
         <a className="btn btn-line" href={waLink("Hi DFE Technology! I'd like to talk about a project.")} target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
