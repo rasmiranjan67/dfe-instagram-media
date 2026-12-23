@@ -18,7 +18,7 @@ export default function OurWork({ heading = true }: { heading?: boolean }) {
           const logo = logoFor(c.key);
           const inner = (
             <>
-              <span className="logo-tile">{logo ? <img src={logo} alt={`${c.name} logo`} loading="lazy" /> : <span className="mono">{initials(c.name)}</span>}</span>
+              <span className={`logo-tile${c.dark ? " dark" : ""}`}>{logo ? <img src={logo} alt={`${c.name} logo`} /> : <span className="mono">{initials(c.name)}</span>}</span>
               <b>{c.name}</b><span>{c.sector}</span><em>{c.work}</em>
               {c.url && <small>Visit site ›</small>}
             </>

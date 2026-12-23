@@ -291,3 +291,4 @@ a.client:hover{border-color:var(--line2)}
 .logo-tile{display:flex;align-items:center;justify-content:center;height:84px;margin-bottom:14px;border-radius:12px;background:#fff;padding:12px 16px}
 .logo-tile img{max-height:60px;max-width:100%;width:auto;object-fit:contain}
 .logo-tile .mono{font-family:var(--display);font-weight:700;font-size:26px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-tile.dark{background:#141018;border:1px solid var(--line2)}

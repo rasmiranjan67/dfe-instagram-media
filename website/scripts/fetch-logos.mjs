@@ -7,7 +7,7 @@ const out = path.join(process.cwd(), "public", "clients");
 fs.mkdirSync(out, { recursive: true });
 
 const sources = {
-  pvm: { site: "https://pvmodisha.in/" },
+  pvm: { site: "https://pvmodisha.in/", logo: "https://pvmodisha.in/assets/logo-CULIYabU.png" },
   gps: { site: "https://gpscodisha.in/" },
   gb: { site: "https://gbtrader.co.uk/", logo: "https://gbtrader.co.uk/gblogo.png" },
   trucks99: { site: "https://trucks99.com/", logo: "https://trucks99.com/assets/logo.png" },
@@ -16,7 +16,7 @@ const sources = {
   ossrc: { site: "https://ossrc.in/", logo: "https://ossrc.in/img/logo-navy.png" },
   gospel: { site: "https://churchwebsite-ad222.web.app/", logo: "https://churchwebsite-ad222.web.app/img/logo.png" },
   broadway: { site: "https://broadwayrealty.ca/", logo: "https://broadwayrealty.ca/images/broadway-logo.png" },
-  clicky: { site: "https://www.clickyfinder.com/" },
+  clicky: { site: "https://www.clickyfinder.com/", logo: "https://www.clickyfinder.com/assets/logo-MmlmOl-G.png" },
 };
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; DFE-site-build/1.0)" };
 
@@ -32,9 +32,10 @@ async function findLogo(site) {
 
 for (const [key, s] of Object.entries(sources)) {
   try {
-    const url = s.logo || (await findLogo(s.site));
+    let url = s.logo || (await findLogo(s.site));
     if (!url) throw new Error("no logo found");
-    const r = await fetch(url, { headers: UA });
+    let r = await fetch(url, { headers: UA });
+    if (!r.ok && s.logo) { url = await findLogo(s.site); if (url) r = await fetch(url, { headers: UA }); }
     const type = r.headers.get("content-type") || "";
     if (!r.ok || !type.startsWith("image/")) throw new Error(`HTTP ${r.status} ${type}`);
     const ext = type.includes("svg") ? "svg" : type.includes("webp") ? "webp" : type.includes("jpeg") ? "jpg" : "png";
