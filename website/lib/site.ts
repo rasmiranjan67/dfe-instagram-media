@@ -27,7 +27,7 @@ const defaults = {
   googleAdsId: "",    // AW-XXXXXXXXX
   googleAdsLabel: "", // conversion label for leads
   metaPixelId: "",    // 15-16 digit number
-  psiKey: "",         // optional Google PageSpeed Insights API key for the free SEO checker
+  psiKey: "AIzaSyBMnMNiaoceuSNscz8BbMnLRIeMdd8Q94A", // browser key: only PageSpeed Insights API, only from dfetechnology.in / web.app
 };
 type Settings = typeof defaults;
 const g = generated as Partial<Settings>;
