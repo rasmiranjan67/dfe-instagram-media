@@ -114,14 +114,14 @@ export default function Home() {
         <div className="wrap">
           <div className="head"><h2>Serving businesses across Odisha.</h2><p className="lede">From Bhubaneswar and Cuttack to Rourkela, Berhampur and Sambalpur, we help businesses in every district get found and get customers.</p></div>
           <div className="chips">{cities.map((c) => <Link key={c.slug} className="chip" href={`/odisha/${c.slug}/`}><span>{c.name.replace(/ \(.*\)/, "")}</span></Link>)}</div>
-          <p style={{ marginTop: 24 }}><Link className="btn btn-line" href="/odisha/">See all Odisha locations</Link></p>
+          <p style={{ marginTop: 18 }}><Link className="btn btn-line" href="/odisha/">See all Odisha locations</Link></p>
         </div>
       </section>
 
       <section className="band band-alt" id="work">
         <div className="wrap">
           <OurWork />
-          <p style={{ marginTop: 28 }}><Link className="btn btn-line" href="/our-work/">See our work</Link></p>
+          <p style={{ marginTop: 20 }}><Link className="btn btn-line" href="/our-work/">See our work</Link></p>
         </div>
       </section>
 
@@ -148,7 +148,7 @@ export default function Home() {
           <div className="audit">
             <div>
               <h2>Get a free website audit.</h2>
-              <p className="lede" style={{ marginTop: 18 }}>Send your website and we&apos;ll tell you, in plain language, what&apos;s stopping it from bringing customers.</p>
+              <p className="lede" style={{ marginTop: 12 }}>Send your website and we&apos;ll tell you, in plain language, what&apos;s stopping it from bringing customers.</p>
               <ul><li>Speed on mobile</li><li>Google visibility and SEO basics</li><li>How easy it is to contact you</li><li>Design and trust fixes to make first</li></ul>
             </div>
             <AuditForm />
@@ -171,7 +171,7 @@ export default function Home() {
         <div className="wrap contact">
           <div>
             <h2>Let&apos;s build something your customers love.</h2>
-            <p className="lede" style={{ marginTop: 18 }}>Takes 30 seconds. Your details go straight to our WhatsApp, and we reply with ideas and a quote.</p>
+            <p className="lede" style={{ marginTop: 12 }}>Takes 30 seconds. Your details go straight to our WhatsApp, and we reply with ideas and a quote.</p>
             <div className="direct">
               <a href={waLink("Hi DFE Technology!")} target="_blank" rel="noopener"><span className="ic"><WaIcon /></span><span><small>WhatsApp</small><b>Chat with the team</b></span></a>
               <a href={`tel:${site.phone.replace(/\s/g, "")}`}><span className="ic"><IconPhone /></span><span><small>Call</small><b>{site.phone}</b></span></a>

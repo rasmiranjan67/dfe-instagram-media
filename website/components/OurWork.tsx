@@ -26,7 +26,7 @@ export default function OurWork({ heading = true }: { heading?: boolean }) {
           return cs ? <Link key={c.key} className="client" href={`/case-studies/${cs.slug}/`}>{inner}</Link> : <div key={c.key} className="client">{inner}</div>;
         })}
       </div>
-      <h3 style={{ margin: "56px 0 20px", fontSize: 26 }}>Our own products</h3>
+      <h3 style={{ margin: "36px 0 14px", fontSize: 26 }}>Our own products</h3>
       <div className="offers">
         {products.map((p) => (
           <article key={p.name} className="offer product">
