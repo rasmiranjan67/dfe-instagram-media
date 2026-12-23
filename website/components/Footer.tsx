@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { place, services, site, waLink } from "@/lib/site";
+import { cities } from "@/lib/odisha";
 import { WaIcon } from "./Icons";
 const bp = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export default function Footer() {
@@ -13,6 +14,7 @@ export default function Footer() {
               <p style={{ maxWidth: "36ch" }}>{site.description}</p>
             </div>
             <div><h4>Services</h4><ul>{services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.name}</Link></li>)}</ul></div>
+            <div><h4>Odisha</h4><ul><li><Link href="/odisha/">All Odisha</Link></li>{cities.slice(0, 8).map((c) => <li key={c.slug}><Link href={`/odisha/${c.slug}/`}>{c.name.replace(/ \(.*\)/, "")}</Link></li>)}</ul></div>
             <div><h4>Company</h4><ul><li><Link href="/#process">How we work</Link></li><li><Link href="/#audit">Free website audit</Link></li><li><Link href="/blog/">Blog</Link></li><li><Link href="/#faq">FAQ</Link></li><li><Link href="/#contact">Contact</Link></li></ul></div>
             <div><h4>Contact</h4><ul>
               <li><a href={waLink("Hi DFE Technology!")} target="_blank" rel="noopener">WhatsApp</a></li>

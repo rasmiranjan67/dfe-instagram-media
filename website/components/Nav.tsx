@@ -34,12 +34,12 @@ export default function Nav() {
                   {services.map((s) => { const I = serviceIcon[s.slug]; return (
                     <Link key={s.slug} href={`/services/${s.slug}/`} onClick={() => setMega(false)}>
                       <span className="ic"><I /></span>
-                      <span><b>{s.name}</b><span>{s.metaDescription.split(".")[0].replace("DFE Technology ", "")}.</span></span>
+                      <span><b>{s.name}</b><span>{s.intro.split(".")[0]}.</span></span>
                     </Link>); })}
                 </div>
               )}
             </li>
-            <li><Link className="link" href="/#process">How we work</Link></li>
+            <li><Link className="link" href="/odisha/">Odisha</Link></li>
             <li><Link className="link" href="/#audit">Free audit</Link></li>
             <li><Link className="link" href="/blog/">Blog</Link></li>
             <li><Link className="btn btn-primary" href="/#contact">Start a project</Link></li>
@@ -51,7 +51,7 @@ export default function Nav() {
       </div>
       <div className={`mobile-menu${menu ? " open" : ""}`}>
         {services.map((s) => <Link key={s.slug} href={`/services/${s.slug}/`} onClick={() => setMenu(false)}>{s.name}</Link>)}
-        <Link href="/#process" onClick={() => setMenu(false)}>How we work</Link>
+        <Link href="/odisha/" onClick={() => setMenu(false)}>Odisha cities</Link>
         <Link href="/#audit" onClick={() => setMenu(false)}>Free audit</Link>
         <Link href="/blog/" onClick={() => setMenu(false)}>Blog</Link>
         <a className="btn btn-primary" href={waLink("Hi DFE Technology! I'd like to talk about a project.")} target="_blank" rel="noopener">Chat on WhatsApp</a>

@@ -5,7 +5,8 @@ import AuditForm from "@/components/AuditForm";
 import JsonLd from "@/components/JsonLd";
 import { WaIcon, IconMail, IconPhone, IconInsta, serviceIcon } from "@/components/Icons";
 import { faqSchema } from "@/lib/schema";
-import { homeFaqs, place, services, site, waLink } from "@/lib/site";
+import { homeFaqs, services, site, waLink } from "@/lib/site";
+import { cities } from "@/lib/odisha";
 
 const pains = [
   { t: "Nobody finds you on Google", d: "Customers search for what you sell and find your competitors instead." },
@@ -48,7 +49,7 @@ export default function Home() {
         <HeroCanvas />
         <div className="wrap">
           <h1 className="rise">We build websites, apps &amp; games <span className="grad-text">that grow your business.</span></h1>
-          <p className="lede rise">DFE Technology is a digital agency in {place()} for website development, mobile app development, game development and digital marketing. Tell us your goal; we&apos;ll reply with a plan and a fixed quote, usually the same day.</p>
+          <p className="lede rise">DFE Technology is a digital agency in Odisha for website development, mobile app development, game development and digital marketing. Tell us your goal; we&apos;ll reply with a plan and a fixed quote, usually the same day.</p>
           <div className="ctas rise">
             <a className="btn btn-primary" href={waLink("Hi DFE Technology! I'd like to talk about a project.")} target="_blank" rel="noopener"><WaIcon /> Chat on WhatsApp</a>
             <Link className="btn btn-line" href="#services">Explore services</Link>
@@ -96,7 +97,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band band-alt" id="process">
+      <section className="band band-alt">
+        <div className="wrap">
+          <div className="head"><h2>Serving businesses across Odisha.</h2><p className="lede">From Bhubaneswar and Cuttack to Rourkela, Berhampur and Sambalpur, we help businesses in every district get found and get customers.</p></div>
+          <div className="chips">{cities.map((c) => <Link key={c.slug} className="chip" href={`/odisha/${c.slug}/`}><span>{c.name.replace(/ \(.*\)/, "")}</span></Link>)}</div>
+          <p style={{ marginTop: 24 }}><Link className="btn btn-line" href="/odisha/">See all Odisha locations</Link></p>
+        </div>
+      </section>
+
+      <section className="band" id="process">
         <div className="wrap">
           <div className="head"><h2>From first message to more customers.</h2><p className="lede">No jargon and no surprise bills. You always know what happens next.</p></div>
           <ol className="journey" style={{ listStyle: "none" }}>{journey.map((j, i) => <li className="step" key={j.t}><div className="n">{i + 1}</div><h3>{j.t}</h3><p>{j.d}</p></li>)}</ol>

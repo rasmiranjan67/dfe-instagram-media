@@ -6,9 +6,9 @@ import { services, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url + "/"),
-  title: { default: "DFE Technology | Website, App & Game Development and Digital Marketing in India", template: "%s | DFE Technology" },
+  title: { default: "DFE Technology | Website, App & Game Development and Digital Marketing in Odisha", template: "%s | DFE Technology" },
   description: site.description,
-  keywords: services.flatMap((s) => s.keywords).concat(["DFE Technology", "digital agency India", "web development company"]),
+  keywords: services.flatMap((s) => s.keywords).concat(["DFE Technology", "digital agency Odisha", "IT company Odisha", "software company Bhubaneswar", "web development company"]),
   applicationName: site.name,
   authors: [{ name: site.name }],
   alternates: { canonical: "./" },

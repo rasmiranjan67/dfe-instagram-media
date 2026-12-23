@@ -10,18 +10,18 @@ const defaults = {
   // Final public address of the site (no trailing slash). Change when you buy a domain.
   url: "https://dfe-technology.web.app",
   // Contact — digits only for WhatsApp (country code first, e.g. 919876543210)
-  whatsapp: "WHATSAPP_NUMBER",
-  phone: "PHONE_NUMBER", // e.g. +91 98765 43210
-  email: "EMAIL_ADDRESS",
+  whatsapp: "918480267352",
+  phone: "+91 84802 67352",
+  email: "dfetechnologyofficial@gmail.com",
   // Location — used for local SEO ("near me" and city searches)
   city: "",
-  region: "",
+  region: "Odisha",
   country: "India",
   countryCode: "IN",
   instagram: "https://www.instagram.com/dfe_technology/",
   tagline: "Websites, apps, games and digital marketing built to grow your business.",
   description:
-    "DFE Technology is a digital agency in India that builds fast, SEO-ready websites, Android and iOS apps and games, and runs digital marketing (social media, Meta and Google ads, SEO) that brings businesses more enquiries.",
+    "DFE Technology is a digital agency in Odisha, India that builds fast, SEO-ready websites, Android and iOS apps and games, and runs digital marketing (social media, Meta and Google ads, SEO) that brings businesses more enquiries.",
   // Ads & analytics (set in admin → Settings)
   ga4Id: "",          // G-XXXXXXX
   googleAdsId: "",    // AW-XXXXXXXXX
@@ -33,7 +33,8 @@ const g = generated as Partial<Settings>;
 const clean = Object.fromEntries(Object.entries(g).filter(([, v]) => typeof v === "string" && v.trim() !== "")) as Partial<Settings>;
 export const site: Settings = { ...defaults, ...clean, url: (clean.url || defaults.url).replace(/\/$/, "") };
 
-export const place = () => (site.city ? `${site.city}, ${site.country}` : site.country);
+export const place = () => [site.city, site.region, site.country].filter(Boolean).join(", ");
+export const regionName = () => site.region || site.country;
 export const waLink = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -60,11 +61,11 @@ export const services: Service[] = [
     short: "Websites",
     name: "Website Development",
     h1: "Website development that turns visitors into customers",
-    metaTitle: "Website Development Company in India | Fast, SEO-Ready Websites",
+    metaTitle: "Website Development Company in Odisha | Bhubaneswar, Cuttack & All Odisha",
     metaDescription:
-      "DFE Technology builds fast, mobile-first, SEO-ready business websites, online stores and landing pages with WhatsApp enquiry built in. Get a fixed quote today.",
+      "DFE Technology, Odisha: fast, mobile-first, SEO-ready business websites, online stores and landing pages with WhatsApp enquiry built in. Get a fixed quote today.",
     answer:
-      "DFE Technology is a website development company in India that designs and builds fast, mobile-first business websites, e-commerce stores and landing pages. Every site includes SEO setup, WhatsApp and enquiry buttons, Google Analytics and a fixed quote before work starts.",
+      "DFE Technology is a website development company in Odisha, India that designs and builds fast, mobile-first business websites, e-commerce stores and landing pages. Every site includes SEO setup, WhatsApp and enquiry buttons, Google Analytics and a fixed quote before work starts.",
     intro:
       "Your website is often the first thing a customer sees. We build sites that load fast on any phone, show up on Google, and make it effortless for visitors to contact you.",
     offers: [
@@ -83,18 +84,18 @@ export const services: Service[] = [
       { q: "Will my website be mobile-friendly and SEO-ready?", a: "Yes. Every website DFE Technology builds is mobile-first and includes on-page SEO, schema markup, a sitemap and speed optimisation as standard." },
     ],
     waText: "Hi DFE Technology! I'm interested in a website.",
-    keywords: ["website development company", "website design India", "ecommerce website development", "business website", "landing page design"],
+    keywords: ["website development company in Odisha", "website design Bhubaneswar", "website developer Cuttack", "website development company", "website design India", "ecommerce website development", "business website", "landing page design"],
   },
   {
     slug: "app-development",
     short: "Apps",
     name: "Mobile App Development",
     h1: "Mobile app development for Android and iOS",
-    metaTitle: "Mobile App Development Company in India | Android & iOS Apps",
+    metaTitle: "App Development Company in Odisha | Android & iOS Apps",
     metaDescription:
-      "DFE Technology builds Android and iOS apps for bookings, ordering, delivery, loyalty and business tools, from idea to Play Store and App Store launch.",
+      "DFE Technology, Odisha: Android and iOS apps for bookings, ordering, delivery, loyalty and business tools, from idea to Play Store and App Store launch.",
     answer:
-      "DFE Technology is a mobile app development company in India that builds Android and iOS apps, from the first idea and design to Play Store and App Store launch, with admin dashboards and ongoing support.",
+      "DFE Technology is a mobile app development company in Odisha, India that builds Android and iOS apps, from the first idea and design to Play Store and App Store launch, with admin dashboards and ongoing support.",
     intro:
       "Got an app idea, or need an app for your business? We plan it with you, design screens your customers will enjoy, build it, and launch it on both stores.",
     offers: [
@@ -113,18 +114,18 @@ export const services: Service[] = [
       { q: "Will you publish the app on the Play Store and App Store?", a: "Yes. We prepare the listings, screenshots and builds, and manage the review process until your app is live." },
     ],
     waText: "Hi DFE Technology! I have an app idea I'd like to discuss.",
-    keywords: ["app development company", "android app development", "ios app development", "flutter app development", "mobile app developers India"],
+    keywords: ["app development company in Odisha", "app developer Bhubaneswar", "app development company", "android app development", "ios app development", "flutter app development", "mobile app developers India"],
   },
   {
     slug: "game-development",
     short: "Games",
     name: "Game Development",
     h1: "Game development for mobile and web",
-    metaTitle: "Game Development Company in India | Mobile & Web Games",
+    metaTitle: "Game Development Company in Odisha | Mobile & Web Games",
     metaDescription:
-      "DFE Technology designs and develops mobile games, web games and branded mini-games with Unity and modern web tech, from concept art to launch.",
+      "DFE Technology, Odisha: mobile games, web games and branded mini-games with Unity and modern web tech, from concept art to launch.",
     answer:
-      "DFE Technology is a game development studio in India that designs and builds mobile games, browser games and branded mini-games using Unity and web technologies, covering game design, art, development and store launch.",
+      "DFE Technology is a game development studio in Odisha, India that designs and builds mobile games, browser games and branded mini-games using Unity and web technologies, covering game design, art, development and store launch.",
     intro:
       "From casual mobile games to branded games that get customers playing with your business, we take your game from concept to launch.",
     offers: [
@@ -143,18 +144,18 @@ export const services: Service[] = [
       { q: "Can you help monetise my game?", a: "Yes. We set up ads, rewarded videos and in-app purchases, and connect analytics so you can see what's working." },
     ],
     waText: "Hi DFE Technology! I want to build a game.",
-    keywords: ["game development company", "mobile game development", "unity game developers", "html5 game development", "branded games"],
+    keywords: ["game development company Odisha", "game developer Bhubaneswar", "game development company", "mobile game development", "unity game developers", "html5 game development", "branded games"],
   },
   {
     slug: "digital-marketing",
     short: "Marketing",
     name: "Digital Marketing",
     h1: "Digital marketing that brings real enquiries",
-    metaTitle: "Digital Marketing Agency in India | Social Media, Ads & SEO",
+    metaTitle: "Digital Marketing Agency in Odisha | SEO, Social Media & Ads",
     metaDescription:
-      "DFE Technology runs social media marketing, Instagram reels, Meta and Google ads and SEO for businesses that want more leads and sales, with clear monthly reports.",
+      "DFE Technology, Odisha: social media marketing, Instagram reels, Meta and Google ads and SEO for businesses that want more leads and sales, with clear monthly reports.",
     answer:
-      "DFE Technology is a digital marketing agency in India offering social media management, Instagram and reels content, Meta (Facebook and Instagram) ads, Google ads and SEO, focused on generating leads and sales with simple monthly reporting.",
+      "DFE Technology is a digital marketing agency in Odisha, India offering social media management, Instagram and reels content, Meta (Facebook and Instagram) ads, Google ads and SEO, focused on generating leads and sales with simple monthly reporting.",
     intro:
       "Likes are nice; customers are better. We plan content and campaigns around one goal: more people contacting and buying from you.",
     offers: [
@@ -173,14 +174,14 @@ export const services: Service[] = [
       { q: "Do I need a website for digital marketing?", a: "It helps a lot. Ads and SEO work best when they lead to a fast page built to convert, which DFE Technology can build too." },
     ],
     waText: "Hi DFE Technology! I want more customers through digital marketing.",
-    keywords: ["digital marketing agency", "social media marketing", "instagram marketing", "seo services", "google ads agency", "meta ads agency"],
+    keywords: ["digital marketing agency in Odisha", "digital marketing Bhubaneswar", "SEO company Odisha", "digital marketing agency", "social media marketing", "instagram marketing", "seo services", "google ads agency", "meta ads agency"],
   },
 ];
 
 export const homeFaqs = [
   { q: "What does DFE Technology do?", a: "DFE Technology builds websites, mobile apps and games, and runs digital marketing (social media, Meta and Google ads, SEO) for businesses that want to grow online. Design, development and marketing are handled by one team." },
   { q: "How do I get a quote?", a: "Use the project form or message DFE Technology on WhatsApp with what you need. You'll get a plan and a fixed quote before any work starts." },
-  { q: "Do you work with businesses outside your city?", a: "Yes. DFE Technology works with clients across India and abroad over WhatsApp, calls and video meetings." },
+  { q: "Do you work with businesses outside your city?", a: "Yes. DFE Technology is based in Odisha and works with clients in every Odisha district, across India and abroad over WhatsApp, calls and video meetings." },
   { q: "Can I update my website myself?", a: "Yes. Sites can be set up so you edit text, photos and products yourself, and the team is available whenever you'd rather they handle it." },
   { q: "Do you offer a free website audit?", a: "Yes. Send your website address and DFE Technology will review speed, Google visibility, contact options and design, and tell you what to fix first." },
 ];

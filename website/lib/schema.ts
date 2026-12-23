@@ -19,7 +19,7 @@ export const orgSchema = () => ({
       email: site.email,
       telephone: site.phone,
       address: addr(),
-      areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
+      areaServed: [{ "@type": "State", name: "Odisha" }, { "@type": "Country", name: "India" }],
       sameAs: [site.instagram],
       knowsAbout: services.flatMap((s) => s.keywords),
       hasOfferCatalog: {
@@ -47,7 +47,7 @@ export const serviceSchema = (s: Service) => ({
       description: s.answer,
       url: `${site.url}/services/${s.slug}/`,
       provider: { "@id": `${site.url}/#org`, "@type": "ProfessionalService", name: site.name, url: `${site.url}/` },
-      areaServed: { "@type": "Country", name: "India" },
+      areaServed: [{ "@type": "State", name: "Odisha" }, { "@type": "Country", name: "India" }],
       hasOfferCatalog: { "@type": "OfferCatalog", name: s.name, itemListElement: s.offers.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o.title, description: o.text } })) },
     },
     {
