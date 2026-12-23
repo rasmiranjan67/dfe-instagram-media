@@ -1,3 +1,5 @@
+.adm{--bg:#0B0614;--bg2:#130A22;--bg3:#1B1030;--ink:#F4EEFF;--mute:#B3A6CC;--dim:#8D80A8;--line:rgba(244,238,255,.12);--line2:rgba(244,238,255,.2);--magenta:#E21CB8;--display:"Manrope",system-ui,sans-serif;color:var(--ink);color-scheme:dark;font-family:"Manrope",system-ui,sans-serif}
+.adm .inp{color:var(--ink);background:rgba(255,255,255,.04);border-color:var(--line2)}
 .adm{min-height:100svh;background:var(--bg)}
 .adm-center{min-height:100svh;display:grid;place-items:center;padding:20px}
 .spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--magenta);animation:spin 1s linear infinite;margin:40px auto}

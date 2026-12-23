@@ -11,7 +11,8 @@ export default function Footer() {
           <div className="foot-grid">
             <div>
               <img src={`${bp}/logo-light.png`} alt="DFE Technology" width={108} height={40} />
-              <p style={{ maxWidth: "36ch" }}>{site.description}</p>
+              <p style={{ maxWidth: "40ch" }}>{site.description}</p>
+              <a className="big-call" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
             </div>
             <div><h4>Services</h4><ul>{services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.name}</Link></li>)}</ul></div>
             <div><h4>Odisha</h4><ul><li><Link href="/odisha/">All Odisha</Link></li>{cities.slice(0, 8).map((c) => <li key={c.slug}><Link href={`/odisha/${c.slug}/`}>{c.name.replace(/ \(.*\)/, "")}</Link></li>)}</ul></div>

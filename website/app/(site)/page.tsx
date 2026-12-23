@@ -1,5 +1,4 @@
 import Link from "next/link";
-import HeroCanvas from "@/components/HeroCanvas";
 import ContactForm from "@/components/ContactForm";
 import AuditForm from "@/components/AuditForm";
 import JsonLd from "@/components/JsonLd";
@@ -7,7 +6,9 @@ import { WaIcon, IconMail, IconPhone, IconInsta, serviceIcon } from "@/component
 import { faqSchema } from "@/lib/schema";
 import { homeFaqs, services, site, waLink } from "@/lib/site";
 import { cities } from "@/lib/odisha";
-import OurWork from "@/components/OurWork";
+import OurWork, { ClientLogo } from "@/components/OurWork";
+import { clients } from "@/lib/work";
+import { caseStudies } from "@/lib/casestudies";
 import WhyDFE from "@/components/WhyDFE";
 import ScoreChecker from "@/components/ScoreChecker";
 import AiEra from "@/components/AiEra";
@@ -36,73 +37,80 @@ const journey = [
   { t: "Build & launch", d: "We develop, test on real devices and go live." },
   { t: "Grow", d: "Marketing, SEO and updates so it keeps bringing customers." },
 ];
-const compare: [string, string, string, string][] = [
-  ["Website, app, game and marketing in one team", "yes", "no", "yes"],
-  ["Fixed quote before work starts", "yes", "Sometimes", "Sometimes"],
-  ["Direct WhatsApp updates from the team", "yes", "yes", "no"],
-  ["SEO and speed included as standard", "yes", "Sometimes", "Extra cost"],
-  ["Marketing after launch", "yes", "no", "yes"],
-  ["Pricing for growing businesses", "yes", "yes", "no"],
-];
-const cell = (v: string) => (v === "yes" ? <span className="yes" aria-label="Yes">✓</span> : v === "no" ? <span className="no" aria-label="No">—</span> : <span className="no">{v}</span>);
+const featured = ["pvm", "gb", "trucks99", "broadway", "silvara", "ossrc"];
 
 export default function Home() {
   return (
     <>
       <JsonLd data={faqSchema(homeFaqs)} />
       <section className="hero">
-        <HeroCanvas />
-        <div className="wrap">
-          <h1 className="rise">We build websites, apps &amp; games <span className="grad-text">that grow your business.</span></h1>
-          <p className="lede rise">DFE Technology is a digital agency in Odisha for website development, mobile app development, game development and digital marketing. Tell us your goal; we&apos;ll reply with a plan and a fixed quote, usually the same day.</p>
-          <div className="ctas rise">
-            <a className="btn btn-primary" href={waLink("Hi DFE Technology! I'd like to talk about a project.")} target="_blank" rel="noopener"><WaIcon /> Chat on WhatsApp</a>
-            <Link className="btn btn-line" href="#services">Explore services</Link>
+        <div className="wrap hero-grid">
+          <div>
+            <span className="eyebrow rise">Website, app &amp; marketing agency · Odisha, India</span>
+            <h1 className="rise"><span className="soft">Websites, apps and marketing for</span> businesses ready to grow.</h1>
+            <p className="lede rise"><Link href="/services/website-development/">Websites</Link>, <Link href="/services/app-development/">mobile apps</Link>, school and business software, <Link href="/services/game-development/">games</Link> and <Link href="/services/digital-marketing/">digital marketing</Link> for schools, traders, dealers and brands in Odisha, the UK and Canada. One accountable team, a written quote, and work you fully own.</p>
+            <div className="ctas rise">
+              <a className="btn btn-primary" href={waLink("Hi DFE Technology! I'd like to book a free 20-minute call.")} target="_blank" rel="noopener">Book a free 20-minute call</a>
+              <Link className="text-link" href="/our-work/">Or see our work</Link>
+            </div>
+            <p className="proof rise">Same-day reply · Fixed price before we start</p>
           </div>
-          <div className="proof rise"><span>Reply within a few hours</span><span>Fixed quote before we start</span><span>SEO &amp; speed built in</span></div>
+          <aside className="hero-side" aria-label="DFE Technology at a glance">
+            <div className="hstat"><b>{clients.length}+</b><span>Clients: schools, traders, dealers, realtors and non-profits</span></div>
+            <div className="hstat"><b>3</b><span>Countries served: India, UK and Canada</span></div>
+            <div className="hstat"><b>2</b><span>Of our own apps live on Google Play</span></div>
+            <Link className="hero-card" href="/free-seo-check/"><small>Free tool</small><b>What does Google think of your website?</b><span>SEO, speed and mobile score in 30 seconds.</span></Link>
+          </aside>
         </div>
       </section>
 
-      <div className="marquee" aria-hidden>
-        <div className="marquee-track">
-          {[0, 1].map((k) => <span key={k}>{["Website development", "E-commerce", "Android & iOS apps", "Game development", "Social media marketing", "Meta & Google ads", "SEO", "UI/UX design"].map((t) => <span key={t}>{t}</span>)}</span>)}
-        </div>
-      </div>
-
-      <section className="band">
+      <section className="featured" aria-labelledby="feat-h">
         <div className="wrap">
-          <div className="head"><h2>Struggling to get customers online?</h2><p className="lede">Most businesses we talk to are stuck on at least one of these.</p></div>
-          <div className="pains">{pains.map((p) => <div className="pain" key={p.t}><span className="x" aria-hidden>✕</span><h3>{p.t}</h3><p>{p.d}</p></div>)}</div>
-          <div className="fix"><p>One team that builds it, ranks it and markets it. That&apos;s DFE.</p><Link className="btn btn-primary" href="#contact">Fix it with us</Link></div>
-        </div>
-      </section>
-
-      <section className="band band-alt" id="services">
-        <div className="wrap">
-          <div className="head"><h2>Everything your business needs online, under one roof.</h2><p className="lede">Design, development and marketing working together, so every part pushes the same goal: more customers.</p></div>
-          <div className="bento">
-            {services.map((s, i) => { const I = serviceIcon[s.slug]; const glow = ["#8A3DFF", "#E21CB8", "#FF2D55", "#8A3DFF"][i]; return (
-              <Link className="svc" key={s.slug} href={`/services/${s.slug}/`}>
-                <span className="glow" style={{ background: glow }} aria-hidden />
-                {(i === 0 || i === 3) && <span className="art" aria-hidden style={{ opacity: .14, width: 200, height: 200, right: 40, top: "auto", bottom: 40 }}><I /></span>}
-                <span className="kicker" style={{ display: "flex", gap: 10, alignItems: "center" }}><span style={{ width: 36, height: 36, borderRadius: 10, background: "var(--grad)", display: "grid", placeItems: "center" }}><span style={{ width: 20, height: 20, display: "block" }}><I /></span></span>{s.short}</span>
-                <h3>{s.h1}</h3>
-                <p>{s.intro}</p>
-                <ul>{s.offers.slice(0, 4).map((o) => <li key={o.title}>{o.title}</li>)}</ul>
-                <span className="more">Explore {s.short.toLowerCase()} <i>›</i></span>
+          <div className="featured-head"><h2 id="feat-h">Featured work</h2><Link className="text-link" href="/case-studies/">All case studies</Link></div>
+          <div className="feat-row">
+            {featured.map((k) => { const c = clients.find((x) => x.key === k)!; const cs = caseStudies.find((x) => x.key === k); return (
+              <Link className="feat" key={k} href={cs ? `/case-studies/${cs.slug}/` : "/our-work/"}>
+                <ClientLogo k={k} name={c.name} />
+                <b>{c.name}</b><span>{c.work.split(/,| and /)[0]}</span>
               </Link>); })}
           </div>
         </div>
       </section>
 
+      <section className="band" id="services">
+        <div className="wrap">
+          <div className="head"><span className="eyebrow">What we do</span><h2>Everything your business needs online, from one team.</h2><p className="lede">Design, development and marketing working together, so every part pushes the same goal: more customers.</p></div>
+          <div className="bento">
+            {services.map((s) => (
+              <Link className="svc" key={s.slug} href={`/services/${s.slug}/`}>
+                <div><span className="kicker">{s.short}</span><h3>{s.h1}</h3></div>
+                <div><p>{s.intro}</p><ul>{s.offers.slice(0, 4).map((o) => <li key={o.title}>{o.title}</li>)}</ul></div>
+                <span className="more" aria-hidden><i>→</i></span>
+              </Link>))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band band-alt" id="why">
+        <div className="wrap"><WhyDFE /></div>
+      </section>
+
       <section className="band">
+        <div className="wrap">
+          <div className="head"><span className="eyebrow">Sound familiar?</span><h2>Struggling to get customers online?</h2><p className="lede">Most businesses we talk to are stuck on at least one of these.</p></div>
+          <div className="pains">{pains.map((p) => <div className="pain" key={p.t}><h3>{p.t}</h3><p>{p.d}</p></div>)}</div>
+          <div className="fix"><p>One team that builds it, ranks it and markets it. That&apos;s DFE.</p><Link className="btn btn-primary" href="#contact">Fix it with DFE</Link></div>
+        </div>
+      </section>
+
+      <section className="band band-alt">
         <div className="wrap">
           <div className="head"><h2>Built for businesses like yours.</h2><p className="lede">From neighbourhood shops to funded startups, we tailor the plan to how your customers buy.</p></div>
           <div className="inds">{industries.map((x) => <div className="ind" key={x.b}><b>{x.b}</b><span>{x.s}</span></div>)}</div>
         </div>
       </section>
 
-      <section className="band band-alt">
+      <section className="band">
         <div className="wrap">
           <div className="head"><h2>Serving businesses across Odisha.</h2><p className="lede">From Bhubaneswar and Cuttack to Rourkela, Berhampur and Sambalpur, we help businesses in every district get found and get customers.</p></div>
           <div className="chips">{cities.map((c) => <Link key={c.slug} className="chip" href={`/odisha/${c.slug}/`}><span>{c.name.replace(/ \(.*\)/, "")}</span></Link>)}</div>
@@ -110,22 +118,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" id="work">
+      <section className="band band-alt" id="work">
         <div className="wrap">
           <OurWork />
           <p style={{ marginTop: 28 }}><Link className="btn btn-line" href="/our-work/">See our work</Link></p>
         </div>
       </section>
 
-      <section className="band band-alt" id="process">
+      <section className="band" id="process">
         <div className="wrap">
           <div className="head"><h2>From first message to more customers.</h2><p className="lede">No jargon and no surprise bills. You always know what happens next.</p></div>
           <ol className="journey" style={{ listStyle: "none" }}>{journey.map((j, i) => <li className="step" key={j.t}><div className="n">{i + 1}</div><h3>{j.t}</h3><p>{j.d}</p></li>)}</ol>
         </div>
-      </section>
-
-      <section className="band" id="why">
-        <div className="wrap"><WhyDFE /></div>
       </section>
 
       <section className="band band-alt" id="ai-era">
@@ -154,12 +158,12 @@ export default function Home() {
 
       <section className="band" id="faq">
         <div className="wrap">
-          <div className="head"><h2>Questions people ask us.</h2></div>
+          <div className="head"><span className="eyebrow">FAQ</span><h2>Questions people ask us.</h2></div>
           <div className="faq">{homeFaqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
         </div>
       </section>
 
-      <section className="band" id="searches">
+      <section className="band band-alt" id="searches">
         <div className="wrap"><PopularSearches /></div>
       </section>
 

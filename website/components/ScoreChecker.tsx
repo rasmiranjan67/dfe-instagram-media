@@ -5,13 +5,13 @@ import { saveLead } from "@/lib/leads";
 import { WaIcon } from "./Icons";
 
 /* ---------------- shared ---------------- */
-const grade = (n: number) => (n >= 90 ? { t: "Excellent", c: "#4BE38A" } : n >= 70 ? { t: "Good", c: "#A7E34B" } : n >= 50 ? { t: "Needs work", c: "#FFB020" } : { t: "Poor", c: "#FF5470" });
+const grade = (n: number) => (n >= 90 ? { t: "Excellent", c: "#1F7A45" } : n >= 70 ? { t: "Good", c: "#4E7A12" } : n >= 50 ? { t: "Needs work", c: "#A35F00" } : { t: "Poor", c: "#B4233C" });
 function Ring({ value, label, size = 132 }: { value: number; label: string; size?: number }) {
   const r = size / 2 - 10, c = 2 * Math.PI * r, g = grade(value);
   return (
     <div className="ring" style={{ width: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="10" />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(23,18,31,.1)" strokeWidth="10" />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={g.c} strokeWidth="10" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} transform={`rotate(-90 ${size / 2} ${size / 2})`} style={{ transition: "stroke-dashoffset 1s ease" }} />
       </svg>
