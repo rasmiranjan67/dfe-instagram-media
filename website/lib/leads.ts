@@ -7,31 +7,31 @@ export type LeadInput = {
   needs?: string[]; stage?: string; when?: string; message?: string; website?: string; page?: string;
 };
 
-const NOTIFY_EMAIL = "dfetechnologyofficial@gmail.com";
+import { site } from "./site";
+
 const LABEL = { project: "New project enquiry", audit: "Website audit request", call: "New call booking" } as const;
 
-// Emails every website lead to the DFE inbox (free FormSubmit relay; activated once from that inbox).
-export async function emailLead(l: LeadInput): Promise<boolean> {
+// Emails each website lead to the DFE inbox through DFE's own Google Apps Script mailer (site.leadMailUrl).
+export function emailLead(l: LeadInput): void {
+  const url = (site as unknown as { leadMailUrl?: string }).leadMailUrl;
+  if (!url) return;
   try {
-    const body: Record<string, string> = {
-      _subject: `${LABEL[l.source]}: ${l.name || "Website visitor"}${l.when ? " · " + l.when : ""}`,
-      _template: "table", _captcha: "false",
-      Type: LABEL[l.source], Name: l.name || "", Phone: l.phone || "", Email: l.email || "",
-      Business: l.business || "", City: l.city || "", Needs: (l.needs || []).join(", "),
-      "Preferred time": l.when || "", Stage: l.stage || "", Website: l.website || "",
-      Message: l.message || "", Page: l.page || "", "Open admin": "https://dfetechnology.in/admin/",
+    const f: Record<string, string> = {
+      type: LABEL[l.source], name: l.name || "", phone: l.phone || "", email: l.email || "", business: l.business || "",
+      city: l.city || "", needs: (l.needs || []).join(", "), when: l.when || "", stage: l.stage || "",
+      website: l.website || "", message: l.message || "", page: l.page || "",
     };
-    if (l.email) body._replyto = l.email;
-    Object.keys(body).forEach((k) => { if (!body[k]) delete body[k]; });
-    const r = await fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
-    return r.ok;
-  } catch { return false; }
+    const body = new URLSearchParams(f);
+    if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return;
+    fetch(url, { method: "POST", mode: "no-cors", body, keepalive: true }).catch(() => {});
+  } catch { /* email must never block the form */ }
 }
 
-// Saves to the admin panel (Firestore) and emails the inbox. Resolves true if either worked.
+// Saves to the admin panel (Firestore) and emails the inbox. Never hangs longer than 10 s.
 export async function submitLead(l: LeadInput): Promise<boolean> {
-  const [a, b] = await Promise.all([saveLead(l), emailLead(l)]);
-  return a || b;
+  emailLead(l);
+  const timeout = new Promise<boolean>((r) => setTimeout(() => r(false), 10000));
+  return Promise.race([saveLead(l), timeout]);
 }
 
 export async function saveLead(l: LeadInput): Promise<boolean> {

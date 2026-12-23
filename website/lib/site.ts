@@ -27,6 +27,7 @@ const defaults = {
   googleAdsId: "",    // AW-XXXXXXXXX
   googleAdsLabel: "", // conversion label for leads
   metaPixelId: "",    // 15-16 digit number
+  leadMailUrl: "",     // Google Apps Script web app that emails each lead to dfetechnologyofficial@gmail.com
   psiKey: "AIzaSyBMnMNiaoceuSNscz8BbMnLRIeMdd8Q94A", // browser key: only PageSpeed Insights API, only from dfetechnology.in / web.app
 };
 type Settings = typeof defaults;
