@@ -10,6 +10,8 @@ import { cities } from "@/lib/odisha";
 import OurWork from "@/components/OurWork";
 import WhyDFE from "@/components/WhyDFE";
 import ScoreChecker from "@/components/ScoreChecker";
+import AiEra from "@/components/AiEra";
+import PopularSearches from "@/components/PopularSearches";
 
 const pains = [
   { t: "Nobody finds you on Google", d: "Customers search for what you sell and find your competitors instead." },
@@ -126,16 +128,8 @@ export default function Home() {
         <div className="wrap"><WhyDFE /></div>
       </section>
 
-      <section className="band band-alt">
-        <div className="wrap">
-          <div className="head"><h2>Why choose DFE over a freelancer or a big agency?</h2><p className="lede">The speed and personal attention of a small team, with the full range of a large one.</p></div>
-          <div className="scroll">
-            <table className="compare">
-              <thead><tr><th scope="col">What you get</th><th scope="col" className="us">DFE Technology</th><th scope="col">Typical freelancer</th><th scope="col">Typical big agency</th></tr></thead>
-              <tbody>{compare.map((r) => <tr key={r[0]}><td>{r[0]}</td><td className="us">{cell(r[1])}</td><td>{cell(r[2])}</td><td>{cell(r[3])}</td></tr>)}</tbody>
-            </table>
-          </div>
-        </div>
+      <section className="band band-alt" id="ai-era">
+        <div className="wrap"><AiEra /></div>
       </section>
 
       <section className="band" id="score">
@@ -163,6 +157,10 @@ export default function Home() {
           <div className="head"><h2>Questions people ask us.</h2></div>
           <div className="faq">{homeFaqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
         </div>
+      </section>
+
+      <section className="band" id="searches">
+        <div className="wrap"><PopularSearches /></div>
       </section>
 
       <section className="band band-alt" id="contact">
