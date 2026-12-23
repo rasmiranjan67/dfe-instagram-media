@@ -20,7 +20,7 @@ export const orgSchema = () => ({
       telephone: site.phone,
       address: addr(),
       areaServed: [{ "@type": "State", name: "Odisha" }, { "@type": "Country", name: "India" }],
-      sameAs: [site.instagram],
+      sameAs: [site.instagram, "https://play.google.com/store/apps/developer?id=RASMIRANJAN+MOHANTY"],
       knowsAbout: services.flatMap((s) => s.keywords),
       hasOfferCatalog: {
         "@type": "OfferCatalog",

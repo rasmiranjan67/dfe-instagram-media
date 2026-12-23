@@ -180,7 +180,7 @@ export const services: Service[] = [
 
 export const homeFaqs = [
   { q: "What does DFE Technology do?", a: "DFE Technology builds websites, mobile apps and games, and runs digital marketing (social media, Meta and Google ads, SEO) for businesses that want to grow online. Design, development and marketing are handled by one team." },
-  { q: "Who are DFE Technology's clients?", a: "DFE Technology has worked with schools such as Prayash Schools and Gurukul Public School, businesses such as GB Traders, Trucks99, Grow Trade and Silvara Global, and organisations such as Gospel To The World Ministries. It also builds its own products, including the Color Clash game and the Bhakti app on Google Play." },
+  { q: "Who are DFE Technology's clients?", a: "DFE Technology has worked with schools such as Prayash Schools and Gurukul Public School, businesses such as GB Traders, Trucks99, Grow Trade and Silvara Global, and organisations such as Gospel To The World Ministries. It also builds its own products, including the Color Clash: Paint the Map game and the Bhakti: Aarti, Mantra & Jaap app on Google Play." },
   { q: "How do I get a quote?", a: "Use the project form or message DFE Technology on WhatsApp with what you need. You'll get a plan and a fixed quote before any work starts." },
   { q: "Do you work with businesses outside your city?", a: "Yes. DFE Technology is based in Odisha and works with clients in every Odisha district, across India and abroad over WhatsApp, calls and video meetings." },
   { q: "Can I update my website myself?", a: "Yes. Sites can be set up so you edit text, photos and products yourself, and the team is available whenever you'd rather they handle it." },
