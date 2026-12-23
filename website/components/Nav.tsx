@@ -39,7 +39,7 @@ export default function Nav() {
                 </div>
               )}
             </li>
-            <li><Link className="link" href="/odisha/">Odisha</Link></li>
+            <li><Link className="link" href="/free-seo-check/">Free SEO check</Link></li>
             <li><Link className="link" href="/our-work/">Our work</Link></li>
             <li><Link className="link" href="/pricing/">Pricing</Link></li>
             <li><Link className="link" href="/blog/">Blog</Link></li>
@@ -52,6 +52,7 @@ export default function Nav() {
       </div>
       <div className={`mobile-menu${menu ? " open" : ""}`}>
         {services.map((s) => <Link key={s.slug} href={`/services/${s.slug}/`} onClick={() => setMenu(false)}>{s.name}</Link>)}
+        <Link href="/free-seo-check/" onClick={() => setMenu(false)}>Free SEO check</Link>
         <Link href="/odisha/" onClick={() => setMenu(false)}>Odisha cities</Link>
         <Link href="/our-work/" onClick={() => setMenu(false)}>Our work</Link>
         <Link href="/pricing/" onClick={() => setMenu(false)}>Pricing</Link>

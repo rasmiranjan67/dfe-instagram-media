@@ -9,6 +9,7 @@ import { homeFaqs, services, site, waLink } from "@/lib/site";
 import { cities } from "@/lib/odisha";
 import OurWork from "@/components/OurWork";
 import WhyDFE from "@/components/WhyDFE";
+import ScoreChecker from "@/components/ScoreChecker";
 
 const pains = [
   { t: "Nobody finds you on Google", d: "Customers search for what you sell and find your competitors instead." },
@@ -134,6 +135,13 @@ export default function Home() {
               <tbody>{compare.map((r) => <tr key={r[0]}><td>{r[0]}</td><td className="us">{cell(r[1])}</td><td>{cell(r[2])}</td><td>{cell(r[3])}</td></tr>)}</tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <section className="band" id="score">
+        <div className="wrap">
+          <div className="head"><h2>How does your business score online?</h2><p className="lede">Free tools: check your website's Google SEO and speed, and your Instagram profile, in under a minute.</p></div>
+          <ScoreChecker />
         </div>
       </section>
 
