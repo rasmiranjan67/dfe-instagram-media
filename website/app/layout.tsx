@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "DFE Technology", description: site.description, images: ["og.png"] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   category: "technology",
+  verification: { google: "3oa-4lqC8qUocFFeX9ZdM8T7ESbxDJxO_-9zlvtgRFk" },
 };
 export const viewport: Viewport = { themeColor: "#0B0614", width: "device-width", initialScale: 1 };
 
