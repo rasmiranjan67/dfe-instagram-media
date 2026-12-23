@@ -6,8 +6,8 @@ export default function OurWork({ heading = true }: { heading?: boolean }) {
       {heading && <div className="head"><h2>Trusted by businesses, schools and organisations.</h2><p className="lede">Some of the clients we have built for, and the products we build and run ourselves.</p></div>}
       <div className="clients">
         {clients.map((c) => c.url
-          ? <a key={c.name} className="client" href={c.url} target="_blank" rel="noopener"><b>{c.name}</b><span>{c.sector}</span></a>
-          : <div key={c.name} className="client"><b>{c.name}</b><span>{c.sector}</span></div>)}
+          ? <a key={c.name} className="client" href={c.url} target="_blank" rel="noopener"><b>{c.name}</b><span>{c.sector}</span><em>{c.work}</em><small>Visit site ›</small></a>
+          : <div key={c.name} className="client"><b>{c.name}</b><span>{c.sector}</span><em>{c.work}</em></div>)}
       </div>
       <h3 style={{ margin: "56px 0 20px", fontSize: 26 }}>Our own products</h3>
       <div className="offers">
