@@ -6,6 +6,8 @@ import JsonLd from "@/components/JsonLd";
 import { WaIcon } from "@/components/Icons";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { place, services, waLink } from "@/lib/site";
+import Packages from "@/components/Packages";
+import { groups } from "@/lib/pricing";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return services.map((s) => ({ slug: s.slug })); }
@@ -62,7 +64,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="band">
+      {groups.filter((g) => g.service === s.slug).length > 0 && (
+        <section className="band">
+          <div className="wrap">{groups.filter((g) => g.service === s.slug).map((g) => <Packages key={g.id} group={g} />)}<p><a href="/pricing/" className="btn btn-line">See all prices</a></p></div>
+        </section>
+      )}
+
+      <section className="band band-alt">
         <div className="wrap">
           <div className="head"><h2>{s.name}: common questions</h2></div>
           <div className="faq">{s.faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>

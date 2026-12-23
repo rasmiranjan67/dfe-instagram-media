@@ -179,6 +179,7 @@ export const services: Service[] = [
 ];
 
 export const homeFaqs = [
+  { q: "What does DFE stand for?", a: "DFE stands for Discipline, Focus and Execution, the working principle behind every project at DFE Technology." },
   { q: "What does DFE Technology do?", a: "DFE Technology builds websites, mobile apps and games, and runs digital marketing (social media, Meta and Google ads, SEO) for businesses that want to grow online. Design, development and marketing are handled by one team." },
   { q: "Who are DFE Technology's clients?", a: "DFE Technology has built websites, apps and software for clients including Prayash Vidya Mandir in Jajpur (website, school management system and ERP), Gurukul Public School (website and digital marketing), OSSRC (website), GB Trader in the UK (ERP software), Trucks99 (website plus Android and iOS apps), Oldbury Cars (website and business automation ERP), Silvara Global (e-commerce website), Broadway Realty in Canada and ClickyFinder (websites). It also publishes its own apps on Google Play: Color Clash: Paint the Map and Bhakti: Aarti, Mantra & Jaap." },
   { q: "How do I get a quote?", a: "Use the project form or message DFE Technology on WhatsApp with what you need. You'll get a plan and a fixed quote before any work starts." },

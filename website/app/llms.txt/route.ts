@@ -8,6 +8,8 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
+    "DFE stands for Discipline, Focus and Execution.",
+    "",
     `Location: ${place()}. Serves clients across India and worldwide.`,
     `Contact: WhatsApp https://wa.me/${site.whatsapp} | Phone ${site.phone} | Email ${site.email} | Instagram ${site.instagram}`,
     "",

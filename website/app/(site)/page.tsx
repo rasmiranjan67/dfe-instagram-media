@@ -8,6 +8,7 @@ import { faqSchema } from "@/lib/schema";
 import { homeFaqs, services, site, waLink } from "@/lib/site";
 import { cities } from "@/lib/odisha";
 import OurWork from "@/components/OurWork";
+import WhyDFE from "@/components/WhyDFE";
 
 const pains = [
   { t: "Nobody finds you on Google", d: "Customers search for what you sell and find your competitors instead." },
@@ -120,7 +121,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band" id="why">
+        <div className="wrap"><WhyDFE /></div>
+      </section>
+
+      <section className="band band-alt">
         <div className="wrap">
           <div className="head"><h2>Why choose DFE over a freelancer or a big agency?</h2><p className="lede">The speed and personal attention of a small team, with the full range of a large one.</p></div>
           <div className="scroll">
