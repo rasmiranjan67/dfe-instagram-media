@@ -22,7 +22,6 @@ const db = getFirestore();
 
 const sDoc = await db.doc("settings/site").get();
 const settings = sDoc.exists ? sDoc.data() : {};
-if (!settings.url) settings.url = `https://${sa.project_id}.web.app`;
 write("settings.json", settings);
 
 const snap = await db.collection("posts").get();

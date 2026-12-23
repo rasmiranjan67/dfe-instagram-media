@@ -8,7 +8,7 @@ const defaults = {
   name: "DFE Technology",
   legalName: "DFE Technology",
   // Final public address of the site (no trailing slash). Change when you buy a domain.
-  url: "https://dfe-technology.web.app",
+  url: "https://dfetechnology.in",
   // Contact — digits only for WhatsApp (country code first, e.g. 919876543210)
   whatsapp: "918480267352",
   phone: "+91 84802 67352",
