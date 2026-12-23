@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "prebuild": "node scripts/fetch-content.mjs"
+    "prebuild": "node scripts/fetch-content.mjs && node scripts/fetch-logos.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

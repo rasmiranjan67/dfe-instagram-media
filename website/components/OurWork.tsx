@@ -1,13 +1,32 @@
+import fs from "node:fs";
+import path from "node:path";
 import { clients, products } from "@/lib/work";
+
+const bp = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const dir = path.join(process.cwd(), "public", "clients");
+const logoFor = (key: string) => {
+  try { const f = fs.readdirSync(dir).find((x) => x.startsWith(key + ".")); return f ? `${bp}/clients/${f}` : null; } catch { return null; }
+};
+const initials = (n: string) => n.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
 export default function OurWork({ heading = true }: { heading?: boolean }) {
   return (
     <>
       {heading && <div className="head"><h2>Trusted by businesses, schools and organisations.</h2><p className="lede">Some of the clients we have built for, and the products we build and run ourselves.</p></div>}
       <div className="clients">
-        {clients.map((c) => c.url
-          ? <a key={c.name} className="client" href={c.url} target="_blank" rel="noopener"><b>{c.name}</b><span>{c.sector}</span><em>{c.work}</em><small>Visit site ›</small></a>
-          : <div key={c.name} className="client"><b>{c.name}</b><span>{c.sector}</span><em>{c.work}</em></div>)}
+        {clients.map((c) => {
+          const logo = logoFor(c.key);
+          const inner = (
+            <>
+              <span className="logo-tile">{logo ? <img src={logo} alt={`${c.name} logo`} loading="lazy" /> : <span className="mono">{initials(c.name)}</span>}</span>
+              <b>{c.name}</b><span>{c.sector}</span><em>{c.work}</em>
+              {c.url && <small>Visit site ›</small>}
+            </>
+          );
+          return c.url
+            ? <a key={c.key} className="client" href={c.url} target="_blank" rel="noopener">{inner}</a>
+            : <div key={c.key} className="client">{inner}</div>;
+        })}
       </div>
       <h3 style={{ margin: "56px 0 20px", fontSize: 26 }}>Our own products</h3>
       <div className="offers">
