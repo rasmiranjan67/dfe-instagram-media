@@ -80,7 +80,7 @@ export const services: Service[] = [
     forWho: ["Local businesses and shops", "Startups launching a product", "Clinics, schools and coaching centres", "Brands selling online"],
     stack: ["Next.js", "React", "WordPress", "Shopify", "WooCommerce", "Tailwind CSS"],
     faqs: [
-      { q: "How much does a website cost in India?", a: "It depends on the size and features. A simple business website costs far less than a full online store or a custom web app. Tell us what you need and DFE Technology will send a fixed quote, with no obligation." },
+      { q: "How much does a website cost in India?", a: "With DFE Technology, a one-page Starter website starts at ₹599, a Business website is ₹14,999 and an online store ₹29,999. A simple business website costs far less than a full online store or a custom web app. Tell us what you need and DFE Technology will send a fixed quote, with no obligation." },
       { q: "How long does it take to build a website?", a: "A simple business website can be ready within days; larger sites and online stores take a few weeks. You get an exact timeline with your quote." },
       { q: "Will my website be mobile-friendly and SEO-ready?", a: "Yes. Every website DFE Technology builds is mobile-first and includes on-page SEO, schema markup, a sitemap and speed optimisation as standard." },
     ],

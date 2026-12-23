@@ -6,7 +6,7 @@ export const groups: Group[] = [
   {
     id: "websites", title: "Website packages", note: "One-time price. Domain and hosting at actual cost.", service: "website-development",
     plans: [
-      { name: "Starter Website", price: 5999, for: "Shops, freelancers, new businesses", features: ["Up to 5 pages", "Mobile-friendly design", "WhatsApp & call buttons", "Contact form", "Basic Google SEO setup", "Delivered in 5–7 days"] },
+      { name: "Starter Website", price: 599, from: true, for: "Shops, freelancers, new businesses", features: ["One-page website", "Mobile-friendly design", "WhatsApp & call buttons", "Contact form", "Basic Google SEO setup", "Extra pages ₹999 each"] },
       { name: "Business Website", price: 14999, best: true, for: "Growing businesses, clinics, schools", features: ["Up to 12 pages", "Custom design in your brand colours", "Blog for SEO", "Google Business Profile setup", "Speed optimisation & schema SEO", "Enquiry form saved to dashboard", "1 month free changes"] },
       { name: "E-commerce Store", price: 29999, for: "Brands selling online", features: ["Up to 100 products", "Payment gateway (UPI, cards)", "Orders & inventory dashboard", "Coupons & WhatsApp ordering", "Shipping integration", "Product SEO"] },
       { name: "Custom Web App / Portal", price: 59999, from: true, for: "Marketplaces, portals, dashboards", features: ["Custom features to your process", "User logins & admin panel", "Payments & notifications", "Scalable cloud hosting", "Fixed quote after requirement call"] },

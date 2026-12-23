@@ -56,7 +56,7 @@ export default function Home() {
             <p className="proof rise">Same-day reply · Fixed price before we start</p>
           </div>
           <aside className="hero-side" aria-label="DFE Technology at a glance">
-            <div className="hstat"><b>{clients.length}+</b><span>Clients: schools, traders, dealers, realtors and non-profits</span></div>
+            <div className="hstat"><b>140+</b><span>Websites delivered for schools, traders, dealers, realtors and non-profits</span></div>
             <div className="hstat"><b>3</b><span>Countries served: India, UK and Canada</span></div>
             <div className="hstat"><b>2</b><span>Of our own apps live on Google Play</span></div>
             <Link className="hero-card" href="/free-seo-check/"><small>Free tool</small><b>What does Google think of your website?</b><span>SEO, speed and mobile score in 30 seconds.</span></Link>

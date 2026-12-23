@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { clients } from "@/lib/work";
 
 export const pillars = [
   { letter: "D", word: "Discipline", line: "We do what we say, when we say it.",
@@ -13,7 +12,7 @@ export const pillars = [
 export default function WhyDFE({ link = true }: { link?: boolean }) {
   const countries = new Set(["India", "UK", "Canada"]).size;
   const stats = [
-    { n: `${clients.length}+`, l: "clients served" },
+    { n: "140+", l: "websites delivered" },
     { n: `${countries}`, l: "countries: India, UK, Canada" },
     { n: "2", l: "own apps live on Google Play" },
     { n: "4", l: "services under one roof" },
