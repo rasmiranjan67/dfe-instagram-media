@@ -272,3 +272,14 @@ legend{font-size:14px;font-weight:700;margin-bottom:10px}
 .post-cta h2{font-size:28px;margin-bottom:12px}
 .post-cta p{color:var(--mute);margin-bottom:22px;max-width:60ch}
 .chips a.chip span{cursor:pointer}
+
+/* clients + products */
+.clients{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.client{display:grid;gap:4px;padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+a.client:hover{border-color:var(--line2)}
+.client b{font-family:var(--display);font-weight:600;font-size:17px}
+.client span{font-size:14px;color:var(--dim)}
+.product .kind{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:10px}
+.product{display:flex;flex-direction:column;align-items:flex-start}
+@media(max-width:900px){.clients{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.clients{grid-template-columns:1fr}}

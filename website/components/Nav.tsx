@@ -40,7 +40,7 @@ export default function Nav() {
               )}
             </li>
             <li><Link className="link" href="/odisha/">Odisha</Link></li>
-            <li><Link className="link" href="/#audit">Free audit</Link></li>
+            <li><Link className="link" href="/our-work/">Our work</Link></li>
             <li><Link className="link" href="/blog/">Blog</Link></li>
             <li><Link className="btn btn-primary" href="/#contact">Start a project</Link></li>
           </ul>
@@ -52,7 +52,7 @@ export default function Nav() {
       <div className={`mobile-menu${menu ? " open" : ""}`}>
         {services.map((s) => <Link key={s.slug} href={`/services/${s.slug}/`} onClick={() => setMenu(false)}>{s.name}</Link>)}
         <Link href="/odisha/" onClick={() => setMenu(false)}>Odisha cities</Link>
-        <Link href="/#audit" onClick={() => setMenu(false)}>Free audit</Link>
+        <Link href="/our-work/" onClick={() => setMenu(false)}>Our work</Link>
         <Link href="/blog/" onClick={() => setMenu(false)}>Blog</Link>
         <a className="btn btn-primary" href={waLink("Hi DFE Technology! I'd like to talk about a project.")} target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>

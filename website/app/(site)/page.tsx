@@ -7,6 +7,7 @@ import { WaIcon, IconMail, IconPhone, IconInsta, serviceIcon } from "@/component
 import { faqSchema } from "@/lib/schema";
 import { homeFaqs, services, site, waLink } from "@/lib/site";
 import { cities } from "@/lib/odisha";
+import OurWork from "@/components/OurWork";
 
 const pains = [
   { t: "Nobody finds you on Google", d: "Customers search for what you sell and find your competitors instead." },
@@ -105,7 +106,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" id="process">
+      <section className="band" id="work">
+        <div className="wrap">
+          <OurWork />
+          <p style={{ marginTop: 28 }}><Link className="btn btn-line" href="/our-work/">See our work</Link></p>
+        </div>
+      </section>
+
+      <section className="band band-alt" id="process">
         <div className="wrap">
           <div className="head"><h2>From first message to more customers.</h2><p className="lede">No jargon and no surprise bills. You always know what happens next.</p></div>
           <ol className="journey" style={{ listStyle: "none" }}>{journey.map((j, i) => <li className="step" key={j.t}><div className="n">{i + 1}</div><h3>{j.t}</h3><p>{j.d}</p></li>)}</ol>
