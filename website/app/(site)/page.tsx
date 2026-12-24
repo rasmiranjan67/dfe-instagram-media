@@ -9,6 +9,7 @@ import { cities } from "@/lib/odisha";
 import OurWork, { ClientLogo } from "@/components/OurWork";
 import { clients } from "@/lib/work";
 import { caseStudies } from "@/lib/casestudies";
+import MarketingShowcase from "@/components/MarketingShowcase";
 import WhyDFE from "@/components/WhyDFE";
 import ScoreChecker from "@/components/ScoreChecker";
 import AiEra from "@/components/AiEra";
@@ -91,11 +92,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band band-alt" id="why">
+      <section className="band band-alt" id="marketing-work">
+        <div className="wrap">
+          <div className="head"><span className="eyebrow">Digital marketing work</span><h2>Reels and posters people stop scrolling for.</h2><p className="lede">A look at the content we create every week: short reels, ad posters and save-worthy carousels, built to turn local followers into enquiries.</p></div>
+          <MarketingShowcase />
+        </div>
+      </section>
+
+      <section className="band" id="why">
         <div className="wrap"><WhyDFE /></div>
       </section>
 
-      <section className="band">
+      <section className="band band-alt">
         <div className="wrap">
           <div className="head"><span className="eyebrow">Sound familiar?</span><h2>Struggling to get customers online?</h2><p className="lede">Most businesses we talk to are stuck on at least one of these.</p></div>
           <div className="pains">{pains.map((p) => <div className="pain" key={p.t}><h3>{p.t}</h3><p>{p.d}</p></div>)}</div>
@@ -103,14 +111,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band band-alt">
+      <section className="band">
         <div className="wrap">
           <div className="head"><h2>Built for businesses like yours.</h2><p className="lede">From neighbourhood shops to funded startups, we tailor the plan to how your customers buy.</p></div>
           <div className="inds">{industries.map((x) => <div className="ind" key={x.b}><b>{x.b}</b><span>{x.s}</span></div>)}</div>
         </div>
       </section>
 
-      <section className="band">
+      <section className="band band-alt">
         <div className="wrap">
           <div className="head"><h2>Serving businesses across Odisha.</h2><p className="lede">From Bhubaneswar and Cuttack to Rourkela, Berhampur and Sambalpur, we help businesses in every district get found and get customers.</p></div>
           <div className="chips">{cities.map((c) => <Link key={c.slug} className="chip" href={`/odisha/${c.slug}/`}><span>{c.name.replace(/ \(.*\)/, "")}</span></Link>)}</div>
@@ -118,32 +126,32 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band band-alt" id="work">
+      <section className="band" id="work">
         <div className="wrap">
           <OurWork />
           <p style={{ marginTop: 20 }}><Link className="btn btn-line" href="/our-work/">See our work</Link></p>
         </div>
       </section>
 
-      <section className="band" id="process">
+      <section className="band band-alt" id="process">
         <div className="wrap">
           <div className="head"><h2>From first message to more customers.</h2><p className="lede">No jargon and no surprise bills. You always know what happens next.</p></div>
           <ol className="journey" style={{ listStyle: "none" }}>{journey.map((j, i) => <li className="step" key={j.t}><div className="n">{i + 1}</div><h3>{j.t}</h3><p>{j.d}</p></li>)}</ol>
         </div>
       </section>
 
-      <section className="band band-alt" id="ai-era">
+      <section className="band" id="ai-era">
         <div className="wrap"><AiEra /></div>
       </section>
 
-      <section className="band" id="score">
+      <section className="band band-alt" id="score">
         <div className="wrap">
           <div className="head"><h2>How does your business score online?</h2><p className="lede">Free tools: check your website's Google SEO and speed, and your Instagram profile, in under a minute.</p></div>
           <ScoreChecker />
         </div>
       </section>
 
-      <section className="band band-alt" id="audit">
+      <section className="band" id="audit">
         <div className="wrap">
           <div className="audit">
             <div>
@@ -156,14 +164,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" id="faq">
+      <section className="band band-alt" id="faq">
         <div className="wrap">
           <div className="head"><span className="eyebrow">FAQ</span><h2>Questions people ask us.</h2></div>
           <div className="faq">{homeFaqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
         </div>
       </section>
 
-      <section className="band band-alt" id="searches">
+      <section className="band" id="searches">
         <div className="wrap"><PopularSearches /></div>
       </section>
 

@@ -476,3 +476,17 @@ a.client:hover .logo-tile{transform:translateY(-3px);box-shadow:0 18px 36px -22p
 .book-alt a,.err a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .book-done h2{font-size:clamp(28px,3vw,40px);margin:10px 0 12px}
 @media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+
+/* digital marketing showcase */
+.mk-reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mk-reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);background:var(--night);border:1px solid var(--line)}
+.mk-posters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
+.mk-poster img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+.mk-reel figcaption,.mk-poster figcaption{margin-top:10px;font-size:14.5px;font-weight:600;line-height:1.35}
+.mk-reel figcaption span,.mk-poster figcaption span{display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.mk-poster figcaption{font-size:13.5px}
+.mk-foot{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line2)}
+.mk-foot p{color:var(--ink2);max-width:60ch}
+.mk-ctas{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+@media(max-width:1000px){.mk-posters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.mk-reels{grid-template-columns:repeat(4,minmax(62vw,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mk-reel{scroll-snap-align:start}.mk-posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
