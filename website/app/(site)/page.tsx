@@ -94,7 +94,7 @@ export default function Home() {
 
       <section className="band band-alt" id="marketing-work">
         <div className="wrap">
-          <div className="head"><span className="eyebrow">Digital marketing work</span><h2>Reels and posters people stop scrolling for.</h2><p className="lede">Reels, ad posters and app launch creatives we have made for clients in India and abroad, built to stop the scroll and bring enquiries.</p></div>
+          <div className="head"><span className="eyebrow">Digital marketing work</span><h2>Reels and posters people stop scrolling for.</h2><p className="lede">Short reels, ad posters and app launch creatives: our own work, plus reference styles we can create for your brand to stop the scroll and bring enquiries.</p></div>
           <MarketingShowcase />
         </div>
       </section>

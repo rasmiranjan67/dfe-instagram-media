@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Tilt3D from "./Tilt3D";
 
 export const pillars = [
   { letter: "D", word: "Discipline", line: "We do what we say, when we say it.",
@@ -26,12 +27,13 @@ export default function WhyDFE({ link = true }: { link?: boolean }) {
       </div>
       <div className="pillars">
         {pillars.map((p, i) => (
-          <article key={p.word} className="pillar" style={{ ["--i" as string]: i } as React.CSSProperties}>
-            <span className="big" aria-hidden>{p.letter}</span>
+          <Tilt3D key={p.word} className="pillar" style={{ ["--i" as string]: i } as React.CSSProperties}>
+            <span className="big3d" aria-hidden data-l={p.letter}><span className="big">{p.letter}</span></span>
             <h3>{p.word}</h3>
             <p className="line">{p.line}</p>
             <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-          </article>
+            <span className="glare" aria-hidden />
+          </Tilt3D>
         ))}
       </div>
       <div className="stats">{stats.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}</div>
