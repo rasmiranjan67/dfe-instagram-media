@@ -47,9 +47,9 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <span className="eyebrow rise">Website, app &amp; marketing agency · Odisha, India</span>
+            <span className="eyebrow rise">DFE Technology · Website, app &amp; marketing agency · Odisha, India</span>
             <h1 className="rise"><span className="soft">Websites, apps and marketing for</span> businesses ready to grow.</h1>
-            <p className="lede rise"><Link href="/services/website-development/">Websites</Link>, <Link href="/services/app-development/">mobile apps</Link>, school and business software, <Link href="/services/game-development/">games</Link> and <Link href="/services/digital-marketing/">digital marketing</Link> for schools, traders, dealers and brands in Odisha, the UK and Canada. One accountable team, a written quote, and work you fully own.</p>
+            <p className="lede rise"><Link href="/services/website-development/">Websites</Link>, <Link href="/services/app-development/">mobile apps</Link>, school and business software, <Link href="/services/game-development/">games</Link> and <Link href="/services/digital-marketing/">digital marketing</Link> for schools, traders, dealers and brands in Odisha, the UK and Canada. DFE Technology means one accountable team, a written quote, and work you fully own.</p>
             <div className="ctas rise">
               <Link className="btn btn-primary" href="/book-a-call/">Book a free 20-minute call</Link>
               <Link className="text-link" href="/our-work/">Or see our work</Link>
