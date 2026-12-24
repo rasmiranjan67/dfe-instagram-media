@@ -21,12 +21,12 @@ export default function WhyDFE({ link = true }: { link?: boolean }) {
     <div className="why">
       <div className="why-top">
         <p className="why-kicker">Why choose DFE Technology</p>
-        <h2 className="why-title"><span>D</span>iscipline. <span>F</span>ocus. <span>E</span>xecution.</h2>
+        <h2 className="why-title">Discipline. Focus. Execution.</h2>
         <p className="lede">Our name is our promise. DFE stands for Discipline, Focus and Execution: the three habits behind every website, app, game and campaign we deliver.</p>
       </div>
       <div className="pillars">
-        {pillars.map((p) => (
-          <article key={p.word} className="pillar">
+        {pillars.map((p, i) => (
+          <article key={p.word} className="pillar" style={{ ["--i" as string]: i } as React.CSSProperties}>
             <span className="big" aria-hidden>{p.letter}</span>
             <h3>{p.word}</h3>
             <p className="line">{p.line}</p>
@@ -35,7 +35,7 @@ export default function WhyDFE({ link = true }: { link?: boolean }) {
         ))}
       </div>
       <div className="stats">{stats.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}</div>
-      {link && <p style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}><Link className="btn btn-line" href="/about/">About DFE Technology</Link><Link className="btn btn-line" href="/case-studies/">See case studies</Link></p>}
+      {link && <p className="why-ctas"><Link className="btn btn-primary" href="/book-a-call/">Book a free call</Link><Link className="btn btn-line" href="/case-studies/">See case studies</Link></p>}
     </div>
   );
 }
